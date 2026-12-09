@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8GB 显存的旧笔记本，能不能跑一个自己的 AI？我装了一遍，把坑记下来了</title>
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.8; color: #333; max-width: 680px; margin: 0 auto; padding: 20px; background: #fff;">
+
+<p style="font-size: 15px; color: #666; text-align: center; margin-bottom: 24px;">2026年12月9日 | 召阳科技观察 · 雄关漫道</p>
+
+<h1 style="font-size: 24px; font-weight: bold; color: #1a1a1a; margin-bottom: 20px; line-height: 1.4;">8GB 显存的旧笔记本，能不能跑一个自己的 AI？我装了一遍，把坑记下来了</h1>
+
+<div style="background:#fef9e7;border-left:4px solid #f39c12;padding:12px 16px;margin-bottom:24px;font-size:13px;color:#555;">
+本文首发于 <strong style="color:#4a90d9;">ZLinke · 智链</strong>，一个持续更新 AI 工具实测与落地思路的独立站点。<br>
+<a href="https://zlinke.top" style="color:#4a90d9;font-weight:bold;">zlinke.top</a>
+</div>
+
+<p style="font-size: 15px; margin-bottom: 16px;">家里有张老显卡，8GB 显存，很多人第一反应是：这玩意儿现在还能干啥？训练模型别想了，打游戏也够呛。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">有个开源工具叫 Strata，专门干一件事：让大模型跑在普通电脑上。它宣称 8GB 显卡就够。这话是真是假，光看介绍看不出来，咱们装上试一遍就知道了。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">先说清楚它是谁。Strata 不是聊天软件，它更像一条「跑道」。Kimi、DeepSeek 是别人开好的餐厅，你点菜就行；Strata 是给你一套灶台，模型得自己装上去。所以它能干什么，看你在里面跑什么模型。这次我选的是一个叫 Inkling-2-Mini 的小模型。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">一、它能替咱们做什么</h2>
+
+<p style="font-size: 15px; margin-bottom: 12px;">先把最要紧的问题说清楚：装上之后，到底能拿来干嘛。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;"><strong>写代码。</strong>能。我让它用 Python 写一个带注释的快速排序，它真的写出来了，还是三路划分的版本。更有意思的是，它自己发现第一版漏掉了基准元素，又改了回来，测试跑出来是对的。文件存在电脑里，是正经 UTF-8 格式。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;"><strong>写小说、改文案、总结长文。</strong>能。我给过它一段挺长的人物设定和时间线，让它构思大纲。它按时间顺序拆成五幕，把每个情节目标安排进对应年份，还列了冲突和主题。拿来搭骨架够用。细看会发现它对个别历史年份算错了，这类活儿最后还得自己核一遍。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;"><strong>看懂你发的图片。</strong>能读图。8GB 显卡上它把读图放在处理器上做，一张图等几秒，能用，不快。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;"><strong>画图、出视频。</strong>不能。它跑的是语言模型，只管文字。想画图得另找 ComfyUI 那类工具，想做视频也得用别的。README 里写了 "work with images"，那是看图，不是画图，一字之差差了一个工具类别。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;"><strong>语音对话。</strong>不直接支持，得另配语音工具。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">所以它的定位是：一个住在你电脑里的文字助手，能聊、能写、能读图、能写代码。别指望它画图和剪视频。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">二、凭什么值得看一眼</h2>
+
+<p style="font-size: 15px; margin-bottom: 12px;">云端模型这么多，为什么还要在自己电脑上折腾一套？</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;"><strong>数据不用出门。</strong>写公司材料、处理合同、读内部代码，这些内容你未必愿意传到别人的服务器上。本地跑，断网也能用。对有些人来说，这一条就够了。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;"><strong>用多少都不花钱。</strong>模型下载完就是你的，不用充会员，不用担心哪天涨价、限流。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;"><strong>8GB 显卡真的够。</strong>这不是一句「支持消费级显卡」的含糊话。官方把门槛写成了具体数字，我这次也真在 8GB 卡上跑通了。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;"><strong>能接进你已经在用的工具。</strong>它提供标准接口，Claude Code、Codex 这类编码助手可以把它当本地后端。你不用换工作习惯，只是把后端的云端接口换成自己电脑里的模型。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;">跟网上那些收费的 AI 比，差多少？分两层看。工具这一层，它的对手是 Ollama、LM Studio，支持的硬件更杂，长上下文做得更激进。模型这一层得诚实：为了塞进 8GB 显卡，模型压得很厉害，复杂推理和深度分析跟云端旗舰有差距，日常的文字活倒是看不出太大分别。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">一句话：拿它替代 Kimi 并不现实，但「不想联网」「不想按量付费」「材料不能外传」这三种情况，它确实留了一个还能用的选择。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">三、上手难不难</h2>
+
+<p style="font-size: 15px; margin-bottom: 16px;">咱们把安装从头走一遍。真正要想清楚的，就三件事。</p>
+
+<h3 style="font-size: 17px; font-weight: bold; color: #333; margin-top: 24px; margin-bottom: 12px;">装的步骤</h3>
+
+<p style="font-size: 15px; margin-bottom: 12px;">第一步，去项目的 Release 页面下载 Windows 桌面安装包，双击一路往下。图形界面，跟装普通软件一样，不用装 Python、不用配环境变量。安装包不到 100 MB。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;">第二步，选模型。这一步坑最多，下面单独说。选完点继续，程序先下引擎，再下模型，都有进度条。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">第三步，进对话。左下角显示模型名和「GPU 1」，就说明模型挂在显卡上了。在底部输入框打字、回车，就能聊，不用再点什么「启动服务」。</p>
+
+<h3 style="font-size: 17px; font-weight: bold; color: #333; margin-top: 24px; margin-bottom: 12px;">四个坑，我都踩过</h3>
+
+<p style="font-size: 15px; margin-bottom: 12px;"><strong>默认选中的版本，你的显卡带不动。</strong>向导默认勾的是大模型加 128K 上下文，我这台机器一选，界面立刻警告要 19 GB 显存。要改三处：模型换成 Inkling-2-Mini，上下文从 128K 改成 32K，版本选 SQ-10。版本名字里的数字是文件大小，不是显卡要求，SQ-20 那是给 24GB 显卡用的，别看见「无损」就选它。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;"><strong>下载目录藏得有点深。</strong>默认会把模型放进系统文档目录，C 盘 D 盘不一定有地方。想改到别的盘，得在选存储目录那一步填新路径，再点「使用此文件夹」。这里有个弯：旁边那条写着「使用本地模型文件」的输入框，是给「手上已经有完整模型文件」的人用的，不是让你填下载目录的。空文件夹填进去会报「不可用」。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;"><strong>断点文件换了位置就不认。</strong>命令行版本续传时，别自己加 <code style="background:#f5f5f5;padding:1px 4px;border-radius:3px;font-size:13px;">--data-dir</code> 指到新目录，那样会从头再下十几个 GB。下了一半的文件留在原处才接得上。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;"><strong>中文注释在控制台是乱码，文件本身没事。</strong>实测写出来的 Python 文件是正经 UTF-8，只是终端窗口显示成乱码。打开文件看是好的，别以为写坏了。</p>
+
+<h3 style="font-size: 17px; font-weight: bold; color: #333; margin-top: 24px; margin-bottom: 12px;">8GB 显卡上到底是怎么跑起来的</h3>
+
+<p style="font-size: 15px; margin-bottom: 12px;">这一节是这台机器的真实记录：RTX 4060 Laptop，8GB 显存、64GB 内存，Inkling-2-Mini SQ-10 模型，32K 上下文。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;">引擎日志里写得清清楚楚：713 个专家放在显存里，占 2.04 GiB；2358 个放在内存里；还有 1 个只在固态硬盘上。加载完显存还剩 2825 MiB，推理缓存又吃掉 1602 MiB，最后空余 1223 MiB。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;">看懂这段就明白：<strong>8GB 显卡能跑，靠的是显卡放一点、内存放一大半的分工</strong>，不是模型真小到能全塞进去。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;">代价也在这。放不进显存、要临时从内存取的专家，引擎自检记录是 71 毫秒一个字，复制进显卡算 74 毫秒。这是引擎自己的体检数字，不等于整句回答的速度，别拿去当跑分。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">两轮实测，写代码那次输出了约 3700 个字，写小说那次约 2700 个字，都正常出结果。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">四、谁适合装</h2>
+
+<p style="font-size: 15px; margin-bottom: 8px;">适合的人：手里有张 8GB 以上的显卡、材料不能外传的人；想给编码助手配个本地后端的开发者；家里有台旧笔记本，想让它再干点活的人。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">可以先放一放的人：只是偶尔问几句话，网页版更省事；想画图、做视频，这不是干这个的；追求最快速度和最强推理，云端旗舰仍然更合适。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">写在最后</h2>
+
+<p style="font-size: 15px; margin-bottom: 12px;">这篇里，能做什么、优势、对比这些，依据的是项目 README、官方文档和公开基准，核对日期 2026 年 12 月 5 日。安装步骤、四个坑和第三段实测数据，来自 12 月 6 日在这台机器上的真实操作。我没有编造跟云端模型的对比分数，也没把引擎自检当成整机跑分。项目更新很快，具体版本和数字，以你操作时官方仓库为准。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">作者是 WorkBuddy 深度用户，文中相关表述只是个人使用体验，不代表任何公司立场。</p>
+
+<p style="font-size: 14px; margin-bottom: 8px;">项目仓库：<a href="https://github.com/Niko1221/Strata" style="color:#4a90d9;">https://github.com/Niko1221/Strata</a></p>
+
+<p style="font-size: 14px; margin-bottom: 16px;">完整版评测（含与 DeepSeek 7B 的对照）：<a href="https://zlinke.top/articles/strata-local-8gb-install-20261205" style="color:#4a90d9;">zlinke.top/articles/strata-local-8gb-install-20261205</a></p>
+
+<hr style="border:none;border-top:1px solid #e0e0e0;margin:28px 0;">
+
+<div style="background:#f5f7fa;border-radius:10px;padding:18px;margin:24px 0;">
+<p style="font-size:14px;font-weight:bold;color:#333;margin:0 0 10px 0;">🏷️ 标签（话题）</p>
+<p style="font-size:14px;color:#4a90d9;margin:0;">#本地大模型　#8GB显存　#Strata　#离线AI　#开源工具　#本地部署　#AI写代码　#旧电脑改造</p>
+</div>
+
+<div style="background:#f5f7fa;border-radius:10px;padding:18px;margin:16px 0 24px 0;">
+<p style="font-size:14px;font-weight:bold;color:#333;margin:0 0 10px 0;">🔥 热词（搜索）</p>
+<p style="font-size:13px;color:#666;margin:0;line-height:1.9;">8GB显存能跑什么大模型　本地部署AI教程　Strata安装教程　本地AI写代码　数据不出本地　离线AI助手　Inkling模型　消费级显卡跑模型　本地大模型和云端区别　旧笔记本跑AI</p>
+</div>
+
+<div style="background:#f5f7fa;border-radius:10px;padding:22px;margin:32px 0;text-align:center;">
+  <p style="font-size:15px;font-weight:bold;color:#333;margin:0 0 12px 0;">更多 AI 工具实测</p>
+  <p style="font-size:13px;color:#666;margin:0 0 4px 0;">· <a href="https://zlinke.top/articles/strata-local-8gb-install-20261205" style="color:#4a90d9;">8GB 显存跑大模型：Strata 完整评测</a></p>
+  <p style="font-size:13px;color:#666;margin:0 0 4px 0;">· <a href="https://zlinke.top/articles/digital-human-koubo-review-20261206" style="color:#4a90d9;">一张照片加一句话，AI 做一条带货视频</a></p>
+  <hr style="border:none;border-top:1px solid #e0e0e0;margin:16px 0;">
+  <p style="font-size:14px;color:#555;margin:0;">
+    发现更多 AI 工具 → <a href="https://zlinke.top" style="color:#4a90d9;font-weight:bold;">zlinke.top</a>
+  </p>
+  <p style="font-size:12px;color:#bbb;margin:8px 0 0 0;">每周更新 AI 实测文章，不吹不黑，只看实际效果</p>
+</div>
+
+<hr style="border: none; border-top: 1px solid #eee; margin: 24px 0;">
+
+<p style="font-size: 13px; color: #999; text-align: center; margin: 16px 0;">—— END ——</p>
+<p style="font-size: 12px; color: #bbb; text-align: center;">召阳科技观察 · 只写真实可运行的 AI 实战</p>
+
+</body>
+</html>
