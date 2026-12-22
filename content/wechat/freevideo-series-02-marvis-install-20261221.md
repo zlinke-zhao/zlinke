@@ -62,6 +62,12 @@
 
 要补一句：这条路的前提是机器上确实已经有那些文件。如果你的盘是空的，该下的还是一个都不会少。
 
+装好之后，桌面上会多出一个 FreeVideo 的启动器，本体界面长这样：
+
+![FreeVideo 桌面启动器：显示已就绪与本地地址，第三节没勾的 17.3GB 图像生成模型也安静地停在"未安装"一栏](https://raw.githubusercontent.com/zlinke-zhao/zlinke/main/docs/images/freevideo-desktop-launcher.png)
+
+左边是启动、安装、模型、终端、设置几个入口，中间显示"FreeVideo 已就绪"，还列出了作品和 FreeVideo 引擎各自装在哪个文件夹。第三节里那个没勾的 17.3GB 图像生成模型，在这里也能看到它停在"未安装"一栏，哪天要用了再点下载，来得及。
+
 装完最后一步，系统会自动在浏览器里打开一个本地地址：`http://127.0.0.1:8188`。创作面板就在这里，不用记账号，也不用连外网，以后每次要用，在浏览器里输这个地址就行。
 
 ![装完自动打开的本地创作面板：http://127.0.0.1:8188，右侧是生成的橘猫成片，顶部还有更新提示](https://raw.githubusercontent.com/zlinke-zhao/zlinke/main/docs/images/freevideo-local-ui-8188.jpg)
