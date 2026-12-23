@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>片子出来了，可小橘猫的画风飘了：四条镜头怎么画成同一只猫</title>
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.8; color: #333; max-width: 680px; margin: 0 auto; padding: 20px; background: #fff;">
+
+<p style="font-size: 15px; color: #666; text-align: center; margin-bottom: 24px;">2026年12月21日 | 召阳科技观察 · 雄关漫道</p>
+
+<h1 style="font-size: 24px; font-weight: bold; color: #1a1a1a; margin-bottom: 20px; line-height: 1.4;">片子出来了，可小橘猫的画风飘了：四条镜头怎么画成同一只猫</h1>
+
+<div style="background:#fef9e7;border-left:4px solid #f39c12;padding:12px 16px;margin-bottom:24px;font-size:13px;color:#555;">
+本文首发于 <strong style="color:#4a90d9;">ZLinke · 智链</strong>，一个持续更新 AI 工具实测与落地思路的独立站点。<br>
+<a href="https://zlinke.top" style="color:#4a90d9;font-weight:bold;">zlinke.top</a>
+</div>
+
+<p style="font-size: 15px; margin-bottom: 16px;">前两篇，我们把 FreeVideo 搬回了家，也把第一支片子做出来了。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">不过真看到成片，你会发现一件让人泄气的事：第一支还挺好，橘猫是 3D 卡通的，围巾、白手套、铜铃都在；可把镜头拉长，第二支中间那一帧，画风突然变成了写实的老太太和鱼。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">同一份脚本，同一个工具，画风却飘了。这一篇就讲这件事怎么调。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">一、先弄明白，问题出在哪</h2>
+
+<p style="font-size: 15px; margin-bottom: 16px;">咱们把两支片子摆在一起看，问题其实很清楚。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">第一支是竖屏，十四秒，出来的是正经 3D 卡通橘猫，细节都在。第二支是横屏，三十秒，我在中间抽了一帧看，画面偏写实，跟脚本里写的"3D 动画治愈系"对不上。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">再看脚本本身，还有两个小毛病。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;">一个是语言混着来。第一版提示词里英文夹着中文，写提示词这件事，最怕一会儿一个说法，模型读起来容易摇摆。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">另一个是动作堆太多。有一个镜头里，小橘猫要"跳上摊位、张嘴叼鱼干、被竹篮挡住、扑空滚到一边"，一个镜头塞了四个动作。模型顾不过来，画面就容易乱。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">所以问题不在工具没跑对。是咱们喂给它的东西太满了。一句话总结：镜头越多、动作越密、说法越杂，画风越容易飘。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">二、四条能马上用的规矩</h2>
+
+<p style="font-size: 15px; margin-bottom: 16px;">抓住了原因，办法就清楚了。这四条不用全记，做的时候翻回来看一眼就行。</p>
+
+<p style="font-size: 15px; margin-bottom: 10px;"><strong>一条只做一个镜头。</strong>五到六秒，一个场景，一个主要动作。想讲四个镜头，就分四次生成，最后用剪辑软件拼起来。这一条最见效。</p>
+
+<p style="font-size: 15px; margin-bottom: 10px;"><strong>每个镜头都把角色的样子重说一遍。</strong>跨镜头的一致性，靠的是反复提醒。别只在第一个镜头写橘猫长什么样，后面每个镜头都完整写一遍。</p>
+
+<p style="font-size: 15px; margin-bottom: 10px;"><strong>只用中文，风格词放最前面。</strong>"治愈系 3D 动画"放在第一句，模型最先读到，后面不容易跑偏。中英混着来，容易摇摆。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;"><strong>复杂动作拆成两条。</strong>一个镜头里出现"跳、叼、挡、滚"这种连招，拆成两个镜头各做一半，稳得多。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">三、先把这只猫写清楚</h2>
+
+<p style="font-size: 15px; margin-bottom: 16px;">咱们的主角叫橘小满。要把它在每个镜头里画成同一只，得先把长相固定下来。这一段每个镜头都要带上：</p>
+
+<div style="background:#f5f5f5;border-left:4px solid #999;padding:12px 16px;margin:12px 0 16px 0;font-size:14px;color:#555;">中华田园橘猫"橘小满"，一岁，橘色虎斑短毛，白围脖，四只白手套，左耳尖有一小撮缺口，尾巴尖深橘色，琥珀色大眼睛，脖挂半枚旧铜铃，斜挎缝过补丁的麻布小布包。</div>
+
+<p style="font-size: 15px; margin-bottom: 16px;">看着啰嗦，可这正是关键。模型不会因为第一镜写过就记住，它每次都是重新画。你说得越细，它越有据可依。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">四、五个镜头，照着抄就能用</h2>
+
+<p style="font-size: 15px; margin-bottom: 16px;">先说清楚：下面这五条，每一条生成出来都是<strong>一段五到六秒的视频片段</strong>，不是一张静态图片。咱们把原来一整条长片拆成五段短片，分别生成，最后用剪辑软件按镜头顺序拼成一支完整的短剧。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">提示词都是纯中文，风格词在最前面，角色描述每条都完整带上。直接复制就能用。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">还有一处别照抄错：画幅在参数栏的"画幅与尺寸"里选，别写进提示词。第二篇里 9:16 那个坑就出在这上头，提示词里干脆别出现冒号加数字，省得被当成时间码判超长。</p>
+
+<p style="font-size: 15px; font-weight: bold; margin: 20px 0 8px 0;">镜头一｜探头</p>
+<div style="background:#f7f7f7;border-radius:6px;padding:12px 14px;margin-bottom:16px;font-size:14px;line-height:1.9;color:#444;">治愈系3D动画，皮克斯风格，细腻毛发，暖色调，画面干净。<br>中华田园橘猫"橘小满"，一岁，橘色虎斑短毛，白围脖，四只白手套，左耳尖有一小撮缺口，尾巴尖深橘色，琥珀色大眼睛，脖挂半枚旧铜铃，斜挎缝过补丁的麻布小布包。<br>老城菜市场，暖调自然光，摊位挂着鱼干。<br>小满躲在木箱后探出头，眼睛盯着鱼干，尾巴轻轻摆动，神情认真。<br>固定机位，中景。</div>
+
+<p style="font-size: 15px; font-weight: bold; margin: 20px 0 8px 0;">镜头二｜被吓</p>
+<div style="background:#f7f7f7;border-radius:6px;padding:12px 14px;margin-bottom:16px;font-size:14px;line-height:1.9;color:#444;">治愈系3D动画，皮克斯风格，细腻毛发，暖色调，画面干净。<br>中华田园橘猫"橘小满"，一岁，橘色虎斑短毛，白围脖，四只白手套，左耳尖有一小撮缺口，尾巴尖深橘色，琥珀色大眼睛，脖挂半枚旧铜铃，斜挎缝过补丁的麻布小布包。<br>老城菜市场的墙边，地面有一个塑料袋。<br>小满贴着墙悄悄靠近，塑料袋被风吹动，小满受惊原地弹起，耳朵向后压平。<br>固定机位，中景。</div>
+
+<p style="font-size: 15px; font-weight: bold; margin: 20px 0 8px 0;">镜头三的前半｜跳上摊位</p>
+<div style="background:#f7f7f7;border-radius:6px;padding:12px 14px;margin-bottom:16px;font-size:14px;line-height:1.9;color:#444;">治愈系3D动画，皮克斯风格，细腻毛发，暖色调，画面干净。<br>中华田园橘猫"橘小满"，一岁，橘色虎斑短毛，白围脖，四只白手套，左耳尖有一小撮缺口，尾巴尖深橘色，琥珀色大眼睛，脖挂半枚旧铜铃，斜挎缝过补丁的麻布小布包。<br>老城菜市场鱼干摊位，阿婆背对镜头转身。<br>小满纵身跳上木摊位，前爪伸向挂着的鱼干。<br>跟拍，中景。</div>
+
+<p style="font-size: 15px; font-weight: bold; margin: 20px 0 8px 0;">镜头三的后半｜扑空</p>
+<div style="background:#f7f7f7;border-radius:6px;padding:12px 14px;margin-bottom:16px;font-size:14px;line-height:1.9;color:#444;">治愈系3D动画，皮克斯风格，细腻毛发，暖色调，画面干净。<br>中华田园橘猫"橘小满"，一岁，橘色虎斑短毛，白围脖，四只白手套，左耳尖有一小撮缺口，尾巴尖深橘色，琥珀色大眼睛，脖挂半枚旧铜铃，斜挎缝过补丁的麻布小布包。<br>老城菜市场鱼干摊位，阿婆用竹篮轻轻挡住。<br>小满扑空，身子向侧面翻滚落到木台上，回头看向竹篮。<br>固定机位，中景。</div>
+
+<p style="font-size: 15px; font-weight: bold; margin: 20px 0 8px 0;">镜头四｜得手</p>
+<div style="background:#f7f7f7;border-radius:6px;padding:12px 14px;margin-bottom:16px;font-size:14px;line-height:1.9;color:#444;">治愈系3D动画，皮克斯风格，细腻毛发，暖色调，画面干净。<br>中华田园橘猫"橘小满"，一岁，橘色虎斑短毛，白围脖，四只白手套，左耳尖有一小撮缺口，尾巴尖深橘色，琥珀色大眼睛，脖挂半枚旧铜铃，斜挎缝过补丁的麻布小布包。<br>老城菜市场摊位前，阿婆递出一块鱼干。<br>小满傲娇地扭头，鼻子微动，随后迅速叼走鱼干，蹲到远处低头开心啃食。<br>固定机位，中景。</div>
+
+<p style="font-size: 15px; margin-bottom: 16px;">原来那个塞了四个动作的镜头，这里拆成了两条。嫌五次生成太多的话，可以先做"跳上摊位"那条看效果，"扑空"这段也可以并进最后一条的前半，看哪种更稳。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">五、参数照旧，别乱动</h2>
+
+<p style="font-size: 15px; margin-bottom: 16px;">工具的参数，沿用已经跑通的那套就行。它们在这台机器上是验证过的，不要一看效果不好就全改一遍，那样出了新问题，你都不知道是哪一项造成的。</p>
+
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 16px;">
+<thead>
+<tr><th style="border: 1px solid #ddd; padding: 7px 9px; background: #f5f5f5; text-align: left;">参数</th><th style="border: 1px solid #ddd; padding: 7px 9px; background: #f5f5f5; text-align: left;">建议值</th><th style="border: 1px solid #ddd; padding: 7px 9px; background: #f5f5f5; text-align: left;">说明</th></tr>
+</thead>
+<tbody>
+<tr><td style="border: 1px solid #ddd; padding: 7px 9px;">分辨率</td><td style="border: 1px solid #ddd; padding: 7px 9px;">544 × 960，竖屏</td><td style="border: 1px solid #ddd; padding: 7px 9px;">实测显存 5.45GB，稳</td></tr>
+<tr><td style="border: 1px solid #ddd; padding: 7px 9px;">时长</td><td style="border: 1px solid #ddd; padding: 7px 9px;">每条 5 到 6 秒</td><td style="border: 1px solid #ddd; padding: 7px 9px;">单镜头够用，比长片省一半时间</td></tr>
+<tr><td style="border: 1px solid #ddd; padding: 7px 9px;">两遍渲染</td><td style="border: 1px solid #ddd; padding: 7px 9px;">开</td><td style="border: 1px solid #ddd; padding: 7px 9px;">细节靠它</td></tr>
+<tr><td style="border: 1px solid #ddd; padding: 7px 9px;">步数</td><td style="border: 1px solid #ddd; padding: 7px 9px;">8 加 3</td><td style="border: 1px solid #ddd; padding: 7px 9px;">保持，别往上加</td></tr>
+<tr><td style="border: 1px solid #ddd; padding: 7px 9px;">随机种子</td><td style="border: 1px solid #ddd; padding: 7px 9px;">每条记下来</td><td style="border: 1px solid #ddd; padding: 7px 9px;">好镜头靠它复现</td></tr>
+<tr><td style="border: 1px solid #ddd; padding: 7px 9px;">小样预览</td><td style="border: 1px solid #ddd; padding: 7px 9px;">先开</td><td style="border: 1px solid #ddd; padding: 7px 9px;">看构图，中意了再正式渲染</td></tr>
+</tbody>
+</table>
+
+<p style="font-size: 15px; margin-bottom: 16px;">时间上心里有个数：十四秒那条等了 14.5 分钟，三十秒那条等了 42 分钟。单镜头五到六秒，按每条六到十分钟估，五条合起来大约半小时到五十分钟。显存会比长片更低，内存还是按 20GB 以上预留。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">六、动手的顺序</h2>
+
+<p style="font-size: 15px; margin-bottom: 10px;">第一步，打开本机那个创作界面，粘进镜头一的提示词，分辨率选 544×960、时长五秒、开小样预览，先出个样子看看。</p>
+
+<p style="font-size: 15px; margin-bottom: 10px;">第二步，构图满意就关掉预览正式渲染；不满意就改一句话再出，别整段重写。</p>
+
+<p style="font-size: 15px; margin-bottom: 10px;">第三步，把这条的随机种子记下来。以后想再出一条差不多的视频片段，靠它。</p>
+
+<p style="font-size: 15px; margin-bottom: 10px;">第四步，镜头二到镜头四依次重复。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">第五步，几条都出来之后，用剪辑软件按顺序拼起来。转场用硬切就够，治愈系短片不需要花哨的转场。配乐和字幕在这一步加，工具本身不管这些。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">七、想再稳一点</h2>
+
+<p style="font-size: 15px; margin-bottom: 10px;"><strong>用首帧锁住长相。</strong>先用一张满意的角色图当首帧，喂给后面的镜头，跨镜头长相更一致。前提是第一条已经跑出一张你满意的橘小满。</p>
+
+<p style="font-size: 15px; margin-bottom: 10px;"><strong>少用运镜。</strong>镜头描述里写"固定机位"，别动不动就推拉摇移。步数不多的模型，运镜一多画面容易糊。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;"><strong>哪条不满意，只重做哪条。</strong>换一个新的随机种子，其余参数别动。整组重跑既费时间，又可能把已经好的那条改坏。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">写在最后</h2>
+
+<p style="font-size: 15px; margin-bottom: 12px;">这一篇的诊断，来自两条真实生成视频的中间抽帧，观察日期 2026 年 12 月 20 日；耗时、显存、内存的数字取自软件的任务记录，核对日期 2026 年 12 月 21 日。提示词是照着这次遇到的问题重写的，属于可复用的做法，不代表只有这一种写法。模型迭代很快，别的版本上效果可能有出入。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">作者是 WorkBuddy 深度用户，文中相关表述只是个人使用体验，不代表任何公司立场。</p>
+
+<p style="font-size: 14px; margin-bottom: 16px;">完整版评测：<a href="https://zlinke.top/articles/freevideo-local-video-8gb-review-20261216" style="color:#4a90d9;">https://zlinke.top/articles/freevideo-local-video-8gb-review-20261216</a></p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">到这一篇，从云端受挫到本机出片，再到把片子调稳，三篇就串起来了。想从头看的话，从第一篇开始。</p>
+
+<hr style="border:none;border-top:1px solid #e0e0e0;margin:28px 0;">
+
+<div style="background:#f5f7fa;border-radius:10px;padding:18px;margin:24px 0;">
+<p style="font-size:14px;font-weight:bold;color:#333;margin:0 0 10px 0;">🏷️ 标签（话题）</p>
+<p style="font-size:14px;color:#4a90d9;margin:0;">#AI视频调优　#提示词技巧　#本地AI视频　#FreeVideo　#MiniMaxH3　#AI视频教程　#零基础教程　#小橘猫</p>
+</div>
+
+<div style="background:#f5f7fa;border-radius:10px;padding:18px;margin:16px 0 24px 0;">
+<p style="font-size:14px;font-weight:bold;color:#333;margin:0 0 10px 0;">🔥 热词（搜索）</p>
+<p style="font-size:13px;color:#666;margin:0;line-height:1.9;">AI视频提示词　视频风格不一致　角色一致性　FreeVideo调优　MiniMax H3提示词　分镜头写法　本地AI视频教程　8GB显存做视频　AI视频新手　提示词改写</p>
+</div>
+
+<div style="background:#f5f7fa;border-radius:10px;padding:22px;margin:32px 0;text-align:center;">
+  <p style="font-size:15px;font-weight:bold;color:#333;margin:0 0 12px 0;">本系列 · 从云端到本机</p>
+  <p style="font-size:13px;color:#666;margin:0 0 4px 0;">· 其一：做一条 AI 视频，改一次提示词就再花一次钱？</p>
+  <p style="font-size:13px;color:#666;margin:0 0 4px 0;">· 其二：一台 8GB 电脑是怎么装起来的，踩了哪些坑</p>
+  <p style="font-size:13px;color:#666;margin:0 0 4px 0;">· 其三：片子出来了，画风飘了，怎么调（本篇）</p>
+  <hr style="border:none;border-top:1px solid #e0e0e0;margin:16px 0;">
+  <p style="font-size:14px;color:#555;margin:0;">更多 AI 工具实测 → <a href="https://zlinke.top" style="color:#4a90d9;font-weight:bold;">zlinke.top</a></p>
+  <p style="font-size:12px;color:#bbb;margin:8px 0 0 0;">每周更新，不吹不黑，只看实际效果</p>
+</div>
+
+<hr style="border: none; border-top: 1px solid #eee; margin: 24px 0;">
+<p style="font-size: 13px; color: #999; text-align: center; margin: 16px 0;">—— END ——</p>
+<p style="font-size: 12px; color: #bbb; text-align: center;">召阳科技观察 · 只写真实可运行的 AI 实战</p>
+
+</body>
+</html>
