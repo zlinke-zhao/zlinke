@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自己制作短剧，免费①：改一次提示词就再花一次钱？咱们换个地方做</title>
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.8; color: #333; max-width: 680px; margin: 0 auto; padding: 20px; background: #fff;">
+
+<p style="font-size: 15px; color: #666; text-align: center; margin-bottom: 24px;">2026年12月21日 | 召阳科技观察 · 雄关漫道</p>
+
+<h1 style="font-size: 24px; font-weight: bold; color: #1a1a1a; margin-bottom: 20px; line-height: 1.4;">自己制作短剧，免费①：改一次提示词就再花一次钱？咱们换个地方做</h1>
+
+<div style="background:#fef9e7;border-left:4px solid #f39c12;padding:12px 16px;margin-bottom:24px;font-size:13px;color:#555;">
+本文首发于 <strong style="color:#4a90d9;">ZLinke · 智链</strong>，一个持续更新 AI 工具实测与落地思路的独立站点。<br>
+<a href="https://zlinke.top" style="color:#4a90d9;font-weight:bold;">zlinke.top</a>
+</div>
+
+<p style="font-size: 15px; margin-bottom: 16px;">上一篇咱们用秘塔 AI 做了一只小橘猫，四个镜头，从一句中文到一条会动的短片。很多人照着做，半小时就出了第一条。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">不过做着做着，麻烦来了。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">AI 很少一次就给你想要的样子。猫的毛色不对，改一句再来一次；光太暗，再改一句又来一次。网页上每生成一次，都按秒扣钱。你越想做好，改得越多，花得越多。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">这还不是最要紧的。最磨人的是那种感觉：明明照着教程做了，出来的东西就是不对，信心一点点被磨掉。会用的人其实不少，只是很多人熬不过反复试错，就放弃了。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">所以从这一篇开始，咱们换条路走走：把做视频这件事，搬回自己的电脑上。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">一、换个地方做，换的是什么</h2>
+
+<p style="font-size: 15px; margin-bottom: 16px;">先别急着装软件，咱们把道理说清楚。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">云端做视频，像是去别人开的摄影棚。你写下想要什么，按秒交钱，人家把片子做好发给你。好处是省事，坏处是每一次"再试一遍"都要重新掏钱。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">自己做，像是把摄影器材搬回家。第一次要花时间把机器架起来，可架好之后，你想拍十条、一百条，花的只有电费。改一句提示词再试一次，不用再掏钱。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">这就是咱们接下来三篇要讲的事。这一篇先解决一个最要紧的疑问：我这台电脑，到底能不能自己把视频做出来？</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">二、这个工具，是干嘛的</h2>
+
+<p style="font-size: 15px; margin-bottom: 16px;">今天的主角叫 FreeVideo，是个免费开源的工具。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">它自己不生产画面，真正干活的是一个叫 MiniMax H3 的模型。你可以把模型想成那个会画画的师傅，FreeVideo 负责把师傅请到你家，再给你一个能用的操作台。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">师傅原来待在云端的大机器上，FreeVideo 想办法让他也能在普通电脑里干活。它对外放了一句话：8GB 显存就够了。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">8GB 是什么概念？这是现在很常见的一档配置，不少人的笔记本就是这个数。所以这句话才值得当回事。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">三、先别装，看看你的电脑够不够</h2>
+
+<p style="font-size: 15px; margin-bottom: 16px;">这里要提醒一句：光看显存不够，得三样一起看。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;"><strong>第一样，显存。</strong>也就是显卡上自带的那块高速内存，模型干活时最吃它。FreeVideo 的门槛是 8GB。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;"><strong>第二样，内存。</strong>就是电脑里插的那根内存条，比显存大得多。官方写的是 16GB。这一条下面会讲到，实际用起来要留得更多。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;"><strong>第三样，算力架构。</strong>这个词听着专业，其实就是显卡的"辈分"。FreeVideo 要求这个数字在 8.0 以上，翻译成人话：RTX 30 系及更新的卡基本都行。这一条最容易被漏掉，很多人只看显存够不够，结果卡在这一关。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">一台 8GB 显存的机器，这三样逐条对一下：显存刚好踩在门槛线上，内存四倍富余，算力架构 8.9、过线。结论是能跑，但显存这一项没有富余，得接受慢一点、片子短一点。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">四、真跑了一次，数据摆出来</h2>
+
+<p style="font-size: 15px; margin-bottom: 16px;">光看别人报的数总觉得隔着一层。这次在一台 8GB 显存、64GB 内存的电脑上真装起来，跑了两条。下面的数是从软件自己的任务记录里读出来的，核对日期是 2026 年 12 月 21 日。</p>
+
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 16px;">
+<thead>
+<tr><th style="border: 1px solid #ddd; padding: 7px 9px; background: #f5f5f5; text-align: left;">项目</th><th style="border: 1px solid #ddd; padding: 7px 9px; background: #f5f5f5; text-align: left;">第一条</th><th style="border: 1px solid #ddd; padding: 7px 9px; background: #f5f5f5; text-align: left;">第二条</th></tr>
+</thead>
+<tbody>
+<tr><td style="border: 1px solid #ddd; padding: 7px 9px;">分辨率</td><td style="border: 1px solid #ddd; padding: 7px 9px;">544×960，竖屏</td><td style="border: 1px solid #ddd; padding: 7px 9px;">960×544，横屏</td></tr>
+<tr><td style="border: 1px solid #ddd; padding: 7px 9px;">时长</td><td style="border: 1px solid #ddd; padding: 7px 9px;">14 秒</td><td style="border: 1px solid #ddd; padding: 7px 9px;">30 秒</td></tr>
+<tr><td style="border: 1px solid #ddd; padding: 7px 9px;">实际耗时</td><td style="border: 1px solid #ddd; padding: 7px 9px;">约 14.5 分钟</td><td style="border: 1px solid #ddd; padding: 7px 9px;">约 42 分钟</td></tr>
+<tr><td style="border: 1px solid #ddd; padding: 7px 9px;">显存最高用到</td><td style="border: 1px solid #ddd; padding: 7px 9px;">5.45 GB</td><td style="border: 1px solid #ddd; padding: 7px 9px;">6.88 GB</td></tr>
+<tr><td style="border: 1px solid #ddd; padding: 7px 9px;">内存最高用到</td><td style="border: 1px solid #ddd; padding: 7px 9px;">22.83 GB</td><td style="border: 1px solid #ddd; padding: 7px 9px;">26.83 GB</td></tr>
+</tbody>
+</table>
+
+<p style="font-size: 15px; margin-bottom: 12px;">三条实在话，咱们一条条说。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;"><strong>显存真的没超。</strong>最高用到 6.88GB，卡在 8GB 以内，软件给自己划的预算约 7.1GB，两条都跑完了。官方说的"8GB 起步"，这次是兑现了。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;"><strong>内存比写的要多。</strong>官方门槛是 16GB，这次实测用到了 22.8GB 和 26.8GB，片子越长吃得越多。想做长片的话，内存得往上留，别只照着 16GB 配。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;"><strong>等多久主要看片子多长。</strong>14 秒等了 14.5 分钟，30 秒等了 42 分钟。刚上手就先做十几秒的短片，摸清楚了再拉长。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">五、和云端比，到底差多少</h2>
+
+<p style="font-size: 15px; margin-bottom: 12px;">这是最该说清楚的一段。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;"><strong>论出片速度，云端赢。</strong>人家用一大堆显卡一起算，几十秒到几分钟出一条。自己做十几秒的片子要十几分钟。这个不用比，不在一个量级上。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;"><strong>论能不能反复试，自己这台赢。</strong>云端按量收费、要联网、素材得传上去。自己这边模型下完随便用，断网也能做，素材不出门。你要是像上一篇那样反复改提示词，这笔账差得就多了。</p>
+
+<p style="font-size: 15px; margin-bottom: 12px;"><strong>论画质，得说实话。</strong>8GB 这档能出片，但别指望跟云端最强的模型一模一样。官方也没公布跟可灵这些的同题打分，谁更像谁几分这种话，我不说，说了就是编的。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">所以到底有没有可比性？有，但走的是两条路。拿它替代那些网站，不合适；给"不想反复花钱""素材不能外传"这几种情况多留一个自己能掌控的选择，它合适。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">六、谁适合走这条路</h2>
+
+<p style="font-size: 15px; margin-bottom: 12px;">适合的人：手里是 8GB 这一档显卡、素材不方便外传的人；想反复试创意、不想每次都按秒付费的人；想弄明白本地做视频到底能到什么程度的技术爱好者。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">可以先放一放的人：偶尔做一条发朋友圈的，网页版更省事更快；只追求最快出片的，云端旗舰更合适。</p>
+
+<h2 style="font-size: 19px; font-weight: bold; color: #1a1a1a; margin-top: 32px; margin-bottom: 16px;">写在最后</h2>
+
+<p style="font-size: 15px; margin-bottom: 12px;">这一篇里，功能和硬件门槛依据的是项目官方文档，实测那一节是在一台 8GB 显存、64GB 内存的电脑上真跑出来的，数据取自软件的任务记录和视频文件，核对日期是 2026 年 12 月 21 日。文中没有引用网友报的耗时数，也没有编造和云端工具的画质打分。项目更新很快，版本和数字请以你动手时官方仓库里的为准。</p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">作者是 WorkBuddy 深度用户，文中相关表述只是个人使用体验，不代表任何公司立场。</p>
+
+<p style="font-size: 14px; margin-bottom: 8px;">项目仓库：<a href="https://github.com/FlashML-org/FreeVideo" style="color:#4a90d9;">https://github.com/FlashML-org/FreeVideo</a></p>
+
+<p style="font-size: 14px; margin-bottom: 16px;">完整版评测（含四档画质对照和硬件逐条核对）：<a href="https://zlinke.top/articles/freevideo-local-video-8gb-review-20261216" style="color:#4a90d9;">zlinke.top/articles/freevideo-local-video-8gb-review-20261216</a></p>
+
+<p style="font-size: 15px; margin-bottom: 16px;">下一篇讲这台机器到底是怎么装起来的，中间踩了哪些坑。想跟着做的，可以先看看自己电脑的三项门槛。</p>
+
+<hr style="border:none;border-top:1px solid #e0e0e0;margin:28px 0;">
+
+<div style="background:#f5f7fa;border-radius:10px;padding:18px;margin:24px 0;">
+<p style="font-size:14px;font-weight:bold;color:#333;margin:0 0 10px 0;">🏷️ 标签（话题）</p>
+<p style="font-size:14px;color:#4a90d9;margin:0;">#本地AI视频　#8GB显存　#FreeVideo　#AI视频　#零基础教程　#离线AI　#开源工具　#消费级显卡</p>
+</div>
+
+<div style="background:#f5f7fa;border-radius:10px;padding:18px;margin:16px 0 24px 0;">
+<p style="font-size:14px;font-weight:bold;color:#333;margin:0 0 10px 0;">🔥 热词（搜索）</p>
+<p style="font-size:13px;color:#666;margin:0;line-height:1.9;">云端AI视频成本　本地AI视频生成　8GB显存做视频　FreeVideo　MiniMax H3　AI视频反复修改　离线视频生成　消费级显卡跑视频　本地视频和云端区别　AI视频新手</p>
+</div>
+
+<div style="background:#f5f7fa;border-radius:10px;padding:22px;margin:32px 0;text-align:center;">
+  <p style="font-size:15px;font-weight:bold;color:#333;margin:0 0 12px 0;">合集 · 自己制作短剧，免费</p>
+  <p style="font-size:13px;color:#666;margin:0 0 4px 0;">· ① 改一次提示词就再花一次钱？换个地方做（本篇）</p>
+  <p style="font-size:13px;color:#666;margin:0 0 4px 0;">· ② 一台 8GB 电脑，怎么把工具装起来</p>
+  <p style="font-size:13px;color:#666;margin:0 0 4px 0;">· ③ 画风飘了，五段短片怎么把同一只猫画稳</p>
+  <hr style="border:none;border-top:1px solid #e0e0e0;margin:16px 0;">
+  <p style="font-size:14px;color:#555;margin:0;">更多 AI 工具实测 → <a href="https://zlinke.top" style="color:#4a90d9;font-weight:bold;">zlinke.top</a></p>
+  <p style="font-size:12px;color:#bbb;margin:8px 0 0 0;">每周更新，不吹不黑，只看实际效果</p>
+</div>
+
+<hr style="border: none; border-top: 1px solid #eee; margin: 24px 0;">
+<p style="font-size: 13px; color: #999; text-align: center; margin: 16px 0;">—— END ——</p>
+<p style="font-size: 12px; color: #bbb; text-align: center;">召阳科技观察 · 只写真实可运行的 AI 实战</p>
+
+</body>
+</html>
