@@ -1,6 +1,7 @@
 ---
 title: "Stickman Video Director 详细评测：给 AI Agent 一句主题，做出带旁白字幕的火柴人动画"
 date: "2027-01-01"
+updated: "2027-01-02"
 category: "评测"
 tags: ["Stickman Video Director", "Agent Skill", "AI视频", "无脸频道", "Claude Code", "Codex", "开源工具", "AI工具评测"]
 description: "不装视频软件、不用 After Effects，把一份 Skill 装进 AI Agent，就能把主题或文章导成带旁白、字幕和音效的火柴人动画。这篇把 25 种风格、Model Engine 与 Code Engine 的成本差异、官方提示词模板、发布套件与许可边界逐项核清。"
@@ -18,7 +19,7 @@ Stickman Video Director 给了第三种做法：它不是视频软件，而是�
 - **要什么配置**：官方 FAQ 明确不需高端 GPU、不需自己写代码；Skill 本身本地最低显存 0 GB。图像与配音侧工具要求未给统一数字，标注待核实。
 - **花多少钱**：Skill 为 MIT 开源免费；Agent 订阅、视频模型额度、第三方图像与配音 API 另计。
 
-以下内容取自项目官方 README、FAQ 与 2027 年 1 月 1 日的 GitHub 公开数据，**非本机实测**。
+功能、风格、模式与许可部分取自项目官方 README、FAQ 与 2027 年 1 月 1 日的 GitHub 公开数据，非本机实测；第九节为 2027 年 1 月 2 日在本机 WorkBuddy 中的完整安装与 20 秒样片实测。
 
 ---
 
@@ -173,8 +174,56 @@ B 模式先做角色素材再全片复用；A 模式建议附一张火柴人参�
 
 ---
 
+## 九、本机实测：在 WorkBuddy 里跑出 20 秒中文样片
+
+2027 年 1 月 2 日，我把这份 Skill 实际装进本机 WorkBuddy，并做出一条中文 20 秒样片。测试环境：Windows、RTX 4060 Laptop 8GB、Node.js 22.23.4、npm 10.9.9、Git 2.55、FFmpeg（含 libx264/AAC）、Python 3.13.14。画面由本机 FFmpeg 逐帧渲染，旁白由在线语音合成 edge-tts 生成。
+
+### 1. 安装与环境准备
+
+按官方稀疏检出命令只取 Skill 目录，耗时约 4 分钟，仓库下载量 1.5 GB；Skill 目录 `skills/directing-stickman-videos` 本身 **812.1 MB、2,957 个文件**，主要是示例视频和参考图。实体放在 `E:\AI\MyData\WorkBuddy\stickman-skill\repo`，再用 NTFS 目录链接挂到 `C:\Users\zlinke\.workbuddy\skills\directing-stickman-videos`，WorkBuddy 可正常识别。
+
+```sh
+git clone --depth 1 --filter=blob:none --sparse https://github.com/doorlessai/stickman-video-director.git repo
+git -C repo sparse-checkout set skills/directing-stickman-videos
+```
+
+环境体检 `node scripts/autopilot.mjs doctor` 结果：Node、FFmpeg、FFprobe、字体通过；Canvas 与 Sharp 缺失；无 Gemini API Key、无 Whisper（均可选）。随后运行 B9 风格的准备命令：
+
+```sh
+node scripts/autopilot.mjs setup --style B9 --install
+```
+
+23.1 秒完成，装好 `@napi-rs/canvas`、`sharp` 与私有 Python 环境（29 MB，含 Pillow）。默认私有环境落在 `C:\Users\zlinke\.local\share\directing-stickman-videos\runtime-v1`，已按 E 盘规则迁至 `E:\AI\MyData\WorkBuddy\stickman-skill\runtime-v1` 并建目录链接，体检复跑全部通过。
+
+### 2. 踩到的三个坑
+
+| # | 现象 | 原因与处理 |
+|---|---|---|
+| 1 | `EISDIR: illegal operation on a directory, read` | `validate` / `preview` 必须传 `project.json` 文件路径，直接传项目文件夹会报错 |
+| 2 | `B1 principal picture inactive for over 2.5s` | 内置质检要求画面主体每 2.5 秒内有可见动作；每个会动的图层须显式写 `id` 与 `motion: {role, reason}`，并配足够密度的关键帧。仓库自带的 `examples/b1/project.json` 在本版运行时下同样未通过这一关 |
+| 3 | `B1 caption preset invalidated` | 默认手写字库缺中文字形；需在 `project.json` 声明 `caption_override: {"kind": "language_fallback", "language": "zh-CN", "reason": "..."}` 并指定 `captionFont: "C:/Windows/Fonts/msyh.ttc"`，同时保留预设字号 |
+
+### 3. 20 秒样片的实际产出
+
+用 `edge-tts`（zh-CN-XiaoxiaoNeural，语速 +12%）生成 19.416 秒中文旁白；手写一个 B1 风格、1280×720、30fps 的 `project.json`，含 5 个镜头、9 条字幕、12 个带 `motion` 声明的动画图层。
+
+| 步骤 | 命令 | 实测耗时 |
+|---|---|---|
+| 工程校验 | `node scripts/autopilot.mjs validate <project.json> --seconds 20` | 0.54 秒，返回 `valid: true`、`duration: 19.916` |
+| 预览渲染 | `node scripts/autopilot.mjs preview <project.json> --seconds 20` | 13.4 秒 |
+
+产物 `output/preview.mp4`：**19.933 秒、1280×720、30fps、H.264 + AAC、1,305,174 字节（1.30 MB）**，附带 `preview.srt`、`preview.vtt`、接触表 `preview-contact-sheet.png` 与 `preview-report.json`。抽帧检查第 1.5 / 6 / 10.5 / 18 秒，中文标题与字幕、手绘火柴人与道具均正常显示。
+
+![本机实测 20 秒中文样片第 6 秒画面](https://raw.githubusercontent.com/zlinke-zhao/zlinke/main/docs/images/stickman-sample-frame.jpg)
+
+### 4. 实测结论与边界
+
+能出片，画面和中文排版也可用于科普短片，但「发一条消息就拿到成片」把门槛说低了：Agent 需要会写分镜 JSON、会按质检报错逐轮修正，这套活交给 WorkBuddy 或 DuMate 自行迭代最合适；从未用过 Agent 的读者，第一关多半卡在工具链与格式校验上。本次样片的报告仍标 `visual_acceptance: pending_independent_review`、`delivery_ready: false`，属于技术跑通，发布前需人工看画面、听配音并核对字幕时序。
+
+---
+
 ## 写在最后
 
 项目 2026 年 8 月 3 日开仓，截至 2027 年 1 月 1 日为 15,977 Star、2,617 Fork，MIT 协议，最新版本 v2026.12.30.1 发布于 2026 年 12 月 30 日。
 
-本文为个人整理的使用观察，不代表任何公司立场。功能、风格清单、模式差异与硬件口径均取自官方公开文档（核对日期 2027-01-01），非本机实测；建议先跑一段 20 秒样片确认风格、字幕与声音再投入全片制作。
+本文为个人整理的使用观察，不代表任何公司立场。功能、风格清单、模式差异与硬件口径取自官方公开文档（核对日期 2027-01-01），非本机实测；第九节的 WorkBuddy 安装与 20 秒样片为 2027-01-02 本机实测，属技术跑通，成片质量仍需人工审看。
